@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🧹 SwipeClean"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/statsRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvKept"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="เก็บ: 0"
+            android:textColor="#4CAF50"
+            android:layout_margin="8dp"/>
+
+        <TextView
+            android:id="@+id/tvTrashed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ถังขยะ: 0"
+            android:textColor="#F44336"
+            android:layout_margin="8dp"/>
+    </LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="32dp"
+        app:cardCornerRadius="24dp"
+        app:layout_constraintTop_toBottomOf="@id/statsRow"
+        app:layout_constraintBottom_toTopOf="@+id/btnReviewTrash">
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/ivMedia"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/ivPlayIcon"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_media_play"
+                android:visibility="gone" />
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/btnClosePlayer"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|end"
+                android:visibility="gone"
+                android:src="@android:drawable/ic_menu_close_clear_cancel" />
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tvFileName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/cardView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/emptyState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎉" android:textSize="48sp"/>
+        <TextView android:id="@+id/tvDoneSummary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#AAAAAA" android:text="เสร็จแล้ว!"/>
+    </LinearLayout>
+
+    <Button android:id="@+id/btnKeep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KEEP" app:layout_constraintBottom_toTopOf="@id/btnReviewTrash" app:layout_constraintEnd_toEndOf="parent" android:layout_margin="20dp"/>
+    <Button android:id="@+id/btnTrash" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRASH" app:layout_constraintBottom_toTopOf="@id/btnReviewTrash" app:layout_constraintStart_toStartOf="parent" android:layout_margin="20dp"/>
+
+    <Button
+        android:id="@+id/btnReviewTrash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ดูไฟล์ที่จะลบ"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="20dp"/>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView android:id="@+id/tvKeepLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KEEP" android:textColor="#4CAF50" android:alpha="0" app:layout_constraintTop_toTopOf="@id/cardView" app:layout_constraintStart_toStartOf="parent" />
+    <TextView android:id="@+id/tvTrashLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRASH" android:textColor="#F44336" android:alpha="0" app:layout_constraintTop_toTopOf="@id/cardView" app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
